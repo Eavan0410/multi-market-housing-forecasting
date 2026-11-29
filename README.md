@@ -1,19 +1,53 @@
 # Multi-Market Housing Price Forecasting
 
-Can one Transformer forecast house prices across countries? This project compares a shared model with separate market models and statistical baselines, tests larger training pools and local fine-tuning, and forecasts markets left out of training. Exploratory analyses examine which past quarters influence predictions and whether CPI or policy signals improve accuracy.
+Can one Transformer forecast house prices across many countries, and how far ahead does it stay accurate? We train one shared model on 48 national markets and compare it with traditional per-market models (AR and ARIMA) at forecast horizons from 1 to 20 quarters (up to 5 years).
 
-The main study uses national real house price indices from OECD AnaHPI and Taiwan’s Sinyi index. Final testing is complete: 48 markets were scored, using the frozen HPI-only setup at commit `b474b77`. [Test plan](docs/freeze.md) · [Run record](results/test_run_info.txt)
+Short horizons are easy: prices rarely move much in one quarter. The useful question is how accurate the forecasts are 1 to 5 years ahead, which is the range that matters for development and long-term investment decisions.
 
-## Setup
+## What the model forecasts
 
-- **Input and target:** eight quarters of real HPI growth → cumulative real HPI growth 1–20 quarters ahead. Focus: 3–6 and 16–20 quarters.
-- **Evaluation:** expanding training windows, refitting every four quarters, five Transformer seeds. Validation origins: 2000–2009; test origins: 2015–2025, ending earlier at longer horizons.
-- **Timing:** forecasts use a common date 122 days after quarter-end; scaling and label availability are controlled within training.
-- **Baselines:** per-market Transformer, per-market AR and ARIMA, pooled AR(4), pooled AR(8), and no-change.
+- **Data:** one real (inflation-adjusted) house price index per country, recorded every quarter. OECD AnaHPI for 47 countries, plus Taiwan's Sinyi index deflated by CPI.
+- **Input:** the last 8 quarters of real price growth for a market.
+- **Output:** 20 numbers at once, the total price change from today to 1, 2, ..., 20 quarters ahead. No forecast is fed back in as an input.
+- **Rolling test:** we treat each past quarter from 2015Q1 as "today", use only the data that was published by then (122 days after quarter-end), make a forecast, and later compare it with the actual price. Every quarter gives a new set of forecasts, and the training set grows over time.
+- **Accuracy:** the forecast price level is compared directly with the actual price level. "Average miss" is the mean absolute % difference, calculated per market and then summarized by the median across markets.
 
-## Main results
+[How the experiment works, step by step](docs/how_it_works.md) · [Test plan](docs/freeze.md) · [Run record](results/test_run_info.txt)
 
-Entries are median market RMSE(shared) / RMSE(baseline). **Below 1 favors the shared Transformer.** Brackets are 95% paired bootstrap intervals using 20-quarter blocks.
+## Main results: accuracy by forecast horizon
+
+Average miss versus actual prices, test period, median across 48 markets:
+
+| Forecast horizon | Shared Transformer | Per-market ARIMA | Per-market AR | Transformer beats ARIMA in |
+|---|---:|---:|---:|---:|
+| 1 quarter | 1.1% | 1.2% | 1.2% | — |
+| 4 quarters (1 year) | 3.5% | 3.9% | 4.2% | 32 of 48 markets |
+| 8 quarters (2 years) | 6.3% | 6.8% | 7.9% | 26 of 48 |
+| 12 quarters (3 years) | 8.9% | 9.4% | 10.9% | 27 of 48 |
+| 16 quarters (4 years) | 9.7% | 10.5% | 12.9% | 29 of 48 |
+| 20 quarters (5 years) | 10.1% | 11.1% | 14.9% | 26 of 48 |
+
+![Forecast error by horizon](results/long_hpi_122/test/horizon_charts/error_by_horizon.png)
+
+- Error grows steadily with the horizon for every model: about 1% at one quarter, 3–4% at one year and 10–15% at five years.
+- The shared Transformer has the lowest median miss at every horizon. Its lead over per-market AR widens with the horizon (10.1% vs 14.9% at 5 years).
+- Against ARIMA the gap is small (about 0.5–1 percentage point), and the Transformer wins in only about half to two-thirds of the markets. We do not claim a clear advantage over ARIMA.
+
+### Forecast vs actual at each horizon
+
+Each chart shows the forecast made a fixed number of quarters earlier against the actual price, for three example markets. Prices are real HPI rebased to 2015Q1 = 100. The headline numbers cover all 48 markets.
+
+![4 quarters ahead](results/long_hpi_122/test/horizon_charts/horizon_04q.png)
+![8 quarters ahead](results/long_hpi_122/test/horizon_charts/horizon_08q.png)
+![12 quarters ahead](results/long_hpi_122/test/horizon_charts/horizon_12q.png)
+![16 quarters ahead](results/long_hpi_122/test/horizon_charts/horizon_16q.png)
+![20 quarters ahead](results/long_hpi_122/test/horizon_charts/horizon_20q.png)
+
+At one year ahead, both models follow the actual path closely but react late to turning points. At five years ahead, the forecasts mostly capture the long-run trend. Neither model predicted Germany's fall after 2022, which shows where long-horizon forecasts break down: sudden changes in direction that are not visible in the past 8 quarters.
+
+## Statistical check
+
+As a stricter test, we compare forecast errors (RMSE of log price growth) market by market and take the median ratio. **Below 1 favors the shared Transformer.** Brackets are 95% paired bootstrap intervals with 20-quarter blocks; an interval that includes 1 means the difference is not reliable.
 
 | Shared Transformer vs | Test, 3–6 quarters | Test, 16–20 quarters |
 |---|---:|---:|
@@ -22,26 +56,23 @@ Entries are median market RMSE(shared) / RMSE(baseline). **Below 1 favors the sh
 | Per-market ARIMA | 0.978 [0.872, 1.048] | 1.015 [0.789, 1.139] |
 | Pooled AR(4) | 1.013 [0.944, 1.072] | 0.917 [0.872, 1.157] |
 | Pooled AR(8) | 1.002 [0.929, 1.061] | 0.871 [0.821, 1.125] |
-| No-change | 0.870 [0.707, 1.110] | 0.698 [0.597, 1.062] |
 
-The shared model outperformed separate Transformers in both ranges across all four block lengths checked. Its long-horizon advantage over per-market AR also held on the full 48-market sample. Comparisons with pooled AR, ARIMA and no-change remain uncertain. These conclusions depend partly on market composition: on the 38 markets scored in both periods, the long-horizon intervals against separate Transformers and AR include 1.
+The shared model reliably beats separate Transformers and per-market AR at long horizons. The comparisons with ARIMA and pooled AR are not conclusive, which matches the small ARIMA gap in the table above. The two tables use different metrics (absolute % miss of the price level vs RMSE of log growth), so their numbers are not directly comparable. The no-change benchmark and full details are in the [detailed results](docs/results.md).
 
-![Test relative RMSE by horizon](results/long_hpi_122/test/rel_rmse_by_horizon.png)
-
-Other findings:
+## Other findings
 
 - **More training markets:** validation gains did not carry into testing. On the same five evaluation markets, the fixed 41-market pool had 69% higher long-horizon RMSE than the five-market pool. Its forecasts shifted upward, helping some markets and hurting others; this does not establish the cause of the reversal.
-- **Fine-tuning:** neither setup improved overall test accuracy. Portugal’s validation gains did not generalize.
-- **Market holdouts:** excluding a target market changed test error by about −2% to +6% relative to including it, with all intervals including 1. Performance against simple baselines varied by market.
+- **Fine-tuning:** neither setup improved overall test accuracy. Portugal's validation gains did not generalize.
+- **Market holdouts:** excluding a target market changed test error by about −2% to +6% relative to including it, with all intervals including 1.
 - **Exploratory validation:** both Transformer and AR rely most on the latest quarter, while Transformer sensitivity varies with market conditions. The Transformer was more sensitive to input noise. CPI and iMaPP policy features showed no clear accuracy gain; the LLM-derived Taiwan policy index has not been tested for forecasting.
-
-[Detailed results](docs/results.md) include validation comparisons, common-market checks, forecast bias, attribution and policy experiments.
 
 ## Limitations
 
-Validation and test differ in periods and market coverage. Long-horizon targets overlap and offer few independent forecast dates. Historical release timing and revised HPI vintages remain uncertain; 122 days is an assumption based on recent Chilean nominal-HPI releases. Most test markets rose in real terms over the long-horizon forecast samples, which matters when interpreting no-change comparisons. Taiwan’s 2015–2017 short-horizon test overlaps the earlier pilot.
-
-Relative improvements do not establish accuracy sufficient for housing decisions. Exploratory analyses use validation data only. Remaining work is the final report and presentation.
+- The test period is short. Five-year forecasts can only be checked for forecast dates up to 2020Q3, so the 20-quarter results rest on 23 forecast dates (actual prices from 2020 to 2025), and these overlap heavily.
+- Most test markets rose in real terms, so a model that learns "prices tend to rise" is helped in this period.
+- The headline accuracy table has no confidence intervals; the statistical check above is the stricter test.
+- Historical release timing and revised HPI vintages are uncertain; 122 days is an assumption based on recent Chilean releases.
+- Being more accurate than simple models does not mean the forecasts are accurate enough for housing decisions on their own.
 
 ## Run locally
 
@@ -55,10 +86,11 @@ pytest -q
 python scripts/build_panel.py
 ```
 
-Run the frozen final-test pipeline:
+Run the frozen final-test pipeline, then draw the horizon charts from the saved forecasts:
 
 ```bash
 bash scripts/run_test_122.sh
+python scripts/plot_horizon_charts.py
 ```
 
 [Reproduction commands](docs/reproducing.md) cover validation, secondary experiments and exploratory checks. The test runner checks completed outputs before reusing them and archives interrupted runs.

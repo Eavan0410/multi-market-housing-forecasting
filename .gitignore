@@ -237,3 +237,7 @@ wandb/
 
 # Editor settings
 .vscode/
+
+# Run markers written by the test runners
+*.lock
+*.complete.json

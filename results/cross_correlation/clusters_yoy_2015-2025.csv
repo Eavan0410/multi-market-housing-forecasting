@@ -1,0 +1,49 @@
+series_id,region,cluster
+Australia,Oceania,2
+Austria,Europe,2
+Belgium,Europe,1
+Brazil,Latin America,5
+Bulgaria,Europe,1
+Canada,North America,2
+Chile,Latin America,3
+China,Asia,4
+Colombia,Latin America,3
+Croatia,Europe,1
+Czechia,Europe,2
+Denmark,Europe,2
+Estonia,Europe,2
+Finland,Europe,2
+France,Europe,2
+Germany,Europe,2
+Greece,Europe,5
+Hungary,Europe,2
+Iceland,Europe,2
+India,Asia,3
+Indonesia,Asia,3
+Ireland,Europe,2
+Israel,Middle East,2
+Italy,Europe,1
+Japan,Asia,2
+Latvia,Europe,2
+Lithuania,Europe,1
+Luxembourg,Europe,2
+Mexico,Latin America,7
+Netherlands,Europe,2
+New Zealand,Oceania,2
+Norway,Europe,2
+Poland,Europe,1
+Portugal,Europe,1
+Romania,Europe,3
+Russia,Europe,5
+Saudi Arabia,Middle East,5
+Slovak Republic,Europe,2
+Slovenia,Europe,2
+South Africa,Africa,2
+South Korea,Asia,2
+Spain,Europe,3
+Sweden,Europe,2
+Switzerland,Europe,2
+Taiwan_national,Asia,5
+Türkiye,Middle East,6
+United Kingdom,Europe,2
+United States,North America,2

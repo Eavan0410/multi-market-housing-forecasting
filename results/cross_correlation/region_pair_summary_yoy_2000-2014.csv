@@ -1,0 +1,27 @@
+region_a,region_b,mean,median,size
+Africa,Asia,-0.051,0.021,4
+Africa,Europe,0.5,0.576,25
+Africa,Latin America,0.042,-0.015,3
+Africa,Middle East,-0.436,-0.436,1
+Africa,North America,0.637,0.637,2
+Africa,Oceania,0.532,0.532,2
+Asia,Asia,-0.009,-0.001,6
+Asia,Europe,-0.006,0.012,100
+Asia,Latin America,0.127,0.156,12
+Asia,Middle East,0.255,0.317,4
+Asia,North America,0.062,0.062,8
+Asia,Oceania,0.122,0.208,8
+Europe,Europe,0.333,0.463,300
+Europe,Latin America,0.021,0.057,75
+Europe,Middle East,-0.423,-0.559,25
+Europe,North America,0.372,0.475,50
+Europe,Oceania,0.279,0.309,50
+Latin America,Latin America,-0.005,-0.005,3
+Latin America,Middle East,0.148,0.312,3
+Latin America,North America,0.023,0.144,6
+Latin America,Oceania,-0.057,-0.029,6
+Middle East,North America,-0.364,-0.364,2
+Middle East,Oceania,-0.221,-0.221,2
+North America,North America,0.19,0.19,1
+North America,Oceania,0.523,0.513,4
+Oceania,Oceania,0.512,0.512,1

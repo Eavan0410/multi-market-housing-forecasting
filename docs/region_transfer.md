@@ -121,14 +121,6 @@ for P in "" "--phase test --unlock-test"; do
 done
 python scripts/evaluate_region_transfer.py --phase validation
 python scripts/evaluate_region_transfer.py --phase test
-gzip -9 -n -f results/region_transfer_122/*/preds_*.csv   # committed form; the evaluator reads .csv or .csv.gz
-```
-
-The committed predictions are gzipped CSVs (lossless; about 29 MB instead of 154 MB). `scripts/evaluate_region_transfer.py` reads them directly, so the tables and figure can be rebuilt without retraining:
-
-```bash
-python scripts/evaluate_region_transfer.py --phase validation
-python scripts/evaluate_region_transfer.py --phase test
 ```
 
 Each Transformer run takes about 20 minutes on two CPU cores.

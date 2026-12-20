@@ -238,6 +238,10 @@ wandb/
 # Editor settings
 .vscode/
 
+# Run markers written by the test runners
+*.lock
+*.complete.json
+
 # Run manifests for the regional transfer experiment are kept locally only
 results/region_transfer_122/**/*.meta.json
 

@@ -42,6 +42,12 @@ def average_miss(preds: pd.DataFrame) -> pd.DataFrame:
             .agg(miss_pct=("miss_pct", "mean"), n_origins=("miss_pct", "size")).reset_index())
 
 
+def preds_path(d: Path, model: str) -> Path:
+    """A fresh run writes plain .csv (preferred); committed predictions are gzipped (.csv.gz)."""
+    csv = d / f"preds_{model}.csv"
+    return csv if csv.exists() else d / f"preds_{model}.csv.gz"
+
+
 def bootstrap(preds, model, markets, cfg):
     q = preds[preds["series_id"].isin(markets) & preds["model"].isin([model, REFERENCE])]
     ci = paired_ratio_bootstrap(q, model, REFERENCE, cfg)
@@ -57,7 +63,7 @@ def main() -> None:
 
     cfg = load_config(args.config)
     d = OUT_DIR / args.phase
-    preds = pd.concat([pd.read_csv(d / f"preds_{m}.csv") for m in MODELS], ignore_index=True)
+    preds = pd.concat([pd.read_csv(preds_path(d, m)) for m in MODELS], ignore_index=True)
     seeds = cfg["run"]["seeds"]
     deterministic = set(cfg["run"]["deterministic_models"])
     check_alignment(preds, expected_seeds={m: seeds[:1] if m.split("__")[0] in deterministic else seeds

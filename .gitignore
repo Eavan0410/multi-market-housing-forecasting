@@ -240,3 +240,6 @@ wandb/
 
 # Run manifests for the regional transfer experiment are kept locally only
 results/region_transfer_122/**/*.meta.json
+
+# Regional transfer predictions are committed gzipped (preds_*.csv.gz)
+results/region_transfer_122/**/preds_*.csv

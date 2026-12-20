@@ -1,0 +1,11 @@
+setup,split_id,n_train_markets,n_train_rows,train_markets
+europe_only,val_2000Q1,15,1458,Belgium | Denmark | Finland | France | Germany | Greece | Ireland | Italy | Netherlands | Norway | Portugal | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2001Q1,15,1518,Belgium | Denmark | Finland | France | Germany | Greece | Ireland | Italy | Netherlands | Norway | Portugal | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2002Q1,15,1578,Belgium | Denmark | Finland | France | Germany | Greece | Ireland | Italy | Netherlands | Norway | Portugal | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2003Q1,16,1639,Austria | Belgium | Denmark | Finland | France | Germany | Greece | Ireland | Italy | Netherlands | Norway | Portugal | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2004Q1,18,1708,Austria | Belgium | Denmark | Finland | France | Germany | Greece | Iceland | Ireland | Italy | Netherlands | Norway | Portugal | Russia | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2005Q1,18,1780,Austria | Belgium | Denmark | Finland | France | Germany | Greece | Iceland | Ireland | Italy | Netherlands | Norway | Portugal | Russia | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2006Q1,18,1852,Austria | Belgium | Denmark | Finland | France | Germany | Greece | Iceland | Ireland | Italy | Netherlands | Norway | Portugal | Russia | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2007Q1,18,1924,Austria | Belgium | Denmark | Finland | France | Germany | Greece | Iceland | Ireland | Italy | Netherlands | Norway | Portugal | Russia | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2008Q1,23,2001,Austria | Belgium | Bulgaria | Croatia | Denmark | Estonia | Finland | France | Germany | Greece | Iceland | Ireland | Italy | Netherlands | Norway | Poland | Portugal | Russia | Slovak Republic | Spain | Sweden | Switzerland | United Kingdom
+europe_only,val_2009Q1,25,2095,Austria | Belgium | Bulgaria | Croatia | Denmark | Estonia | Finland | France | Germany | Greece | Iceland | Ireland | Italy | Latvia | Lithuania | Netherlands | Norway | Poland | Portugal | Russia | Slovak Republic | Spain | Sweden | Switzerland | United Kingdom

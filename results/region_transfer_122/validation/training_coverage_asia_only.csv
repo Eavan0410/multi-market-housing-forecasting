@@ -1,0 +1,11 @@
+setup,split_id,n_train_markets,n_train_rows,train_markets
+asia_only,val_2000Q1,2,194,Japan | South Korea
+asia_only,val_2001Q1,2,202,Japan | South Korea
+asia_only,val_2002Q1,2,210,Japan | South Korea
+asia_only,val_2003Q1,2,218,Japan | South Korea
+asia_only,val_2004Q1,3,227,Japan | South Korea | Taiwan_national
+asia_only,val_2005Q1,4,240,Indonesia | Japan | South Korea | Taiwan_national
+asia_only,val_2006Q1,4,256,Indonesia | Japan | South Korea | Taiwan_national
+asia_only,val_2007Q1,4,272,Indonesia | Japan | South Korea | Taiwan_national
+asia_only,val_2008Q1,4,288,Indonesia | Japan | South Korea | Taiwan_national
+asia_only,val_2009Q1,4,304,Indonesia | Japan | South Korea | Taiwan_national

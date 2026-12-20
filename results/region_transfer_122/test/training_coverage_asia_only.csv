@@ -1,0 +1,12 @@
+setup,split_id,n_train_markets,n_train_rows,train_markets
+asia_only,tes_2015Q1,6,422,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2016Q1,6,446,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2017Q1,6,470,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2018Q1,6,494,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2019Q1,6,518,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2020Q1,6,542,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2021Q1,6,566,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2022Q1,6,590,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2023Q1,6,614,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2024Q1,6,638,China | India | Indonesia | Japan | South Korea | Taiwan_national
+asia_only,tes_2025Q1,6,662,China | India | Indonesia | Japan | South Korea | Taiwan_national
